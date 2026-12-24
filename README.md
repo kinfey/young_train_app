@@ -20,7 +20,7 @@ npm start            # http://localhost:3000 ,静态页面在 docs/
 
 - 需要 `ffmpeg`/`ffprobe`,并已登录 GitHub Copilot。
 - `POST /api/analyze`(表单字段 `video` 或 `localPath`、`plan`、`planMinutes`、`age`)分析视频;`POST /api/annotate` 定位球员并截取片段。
-- 页面 `docs/` 为纯 HTML + CSS + JS,演示数据来自 `docs/sample-dji.json` 与 `docs/sample-dji-annot.json`。
+- 页面 `docs/` 为纯 HTML + CSS + JS,逐帧跟踪轨迹由 `python3 tools/track.py`(OpenCV CSRT,以关键帧定位为起点)生成到 `docs/sample-dji-tracks.json`;演示数据来自 `docs/sample-dji.json` 与 `docs/sample-dji-annot.json`。
 - 评分基于抽样帧的定性判断,仅供教练参考。
 
 ## 多语言 / Languages

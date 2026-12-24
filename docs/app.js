@@ -7,7 +7,7 @@ const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart
 const list = (a, ord) => (Array.isArray(a) && a.length ? `<${ord ? "ol" : "ul"} class="list ${ord ? "num" : ""}">${a.map((x) => `<li>${esc(typeof x === "string" ? x : JSON.stringify(x))}</li>`).join("")}</${ord ? "ol" : "ul"}>` : `<p class='hint'>${t('无')}</p>`);
 const SEGCOLORS = ["#22c55e", "#38bdf8", "#a78bfa", "#f59e0b", "#f472b6", "#a3e635", "#fb7185", "#2dd4bf"];
 
-let DATA, REF, ANN, PLAYERS = [], sortKey = "overall", heatSort = null;
+let DATA, REF, ANN, TRK, PLAYERS = [], sortKey = "overall", heatSort = null;
 
 const nm = (id) => (DATA?.names && DATA.names[id]) || id;
 const dims = (p) => ({
@@ -165,6 +165,13 @@ function verdictOf(st) {
 }
 const VLABEL = () => ({ good: "✔ " + t("优点"), issue: "✖ " + t("问题"), pos: "▭ " + t("环节位置") });
 let stopReel = null;
+// 逐帧跟踪轨迹(tools/track.py 生成,0.1s 一个点),在相邻点之间线性插值
+function boxAt(it, time) {
+  const tr = (TRK || {})[it.f.clip]?.[it.b.id];
+  if (!tr) return it.b.bbox;
+  const p = Math.max(0, Math.min(tr.length - 1, time * 10)), i = Math.floor(p), j = Math.min(tr.length - 1, i + 1), a = p - i;
+  return tr[i].map((v, k) => v + (tr[j][k] - v) * a);
+}
 
 function renderReel(player, items, el) {
   if (stopReel) stopReel();
@@ -188,7 +195,7 @@ function renderReel(player, items, el) {
   };
   const draw = () => {
     if (!alive) return; raf = requestAnimationFrame(draw);
-    const it = items[cur], [x, y, w, h] = it.b.bbox, W = cv.width, H = cv.height, c = VERDICT[it.v];
+    const it = items[cur], [x, y, w, h] = boxAt(it, vid.currentTime || 0), W = cv.width, H = cv.height, c = VERDICT[it.v];
     let sx = 0, sy = 0, sw = vid.videoWidth || W, sh = vid.videoHeight || H;
     if (zoom.checked && sw) {
       const cw = Math.max(sw * 0.3, w * sw * 6), ch = cw * 9 / 16, cx = (x + w / 2) * sw, cy = (y + h / 2) * sh;
@@ -276,6 +283,7 @@ const navIO = new IntersectionObserver((es) => es.forEach((en) => { if (en.isInt
 async function loadData() {
   const get = (f) => fetch(f).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   if (!REF) REF = await get("sample-dji.json");
+  if (TRK === undefined) TRK = await get("sample-dji-tracks.json");
   if (ANN === undefined) ANN = await get("sample-dji-annot.json");
   const file = LANG === "zh-Hans" ? null : `sample-dji.${LANG}.json`;
   DATA = (file && (await get(file))) || REF;
