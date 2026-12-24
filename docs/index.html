@@ -19,6 +19,7 @@
     <a href="#pitch">七人场</a>
   </nav>
   <span class="model" id="modelTag">gpt-6.3-astra</span>
+  <select id="lang" class="lang" aria-label="Language"></select>
 </header>
 
 <main>
@@ -90,7 +91,7 @@
 </main>
 
 <footer class="foot">
-  <p>PitchLab 青训 · 由 <b>GitHub Copilot SDK</b> + <b>gpt-6.3-astra</b> 对训练视频抽帧分析生成。评分基于抽样画面的定性判断,仅供教练参考,不替代现场观察。</p>
+  <p id="footText" data-zh="PitchLab 青训 · 由 <b>GitHub Copilot SDK</b> + <b>gpt-6.3-astra</b> 对训练视频抽帧分析生成。评分基于抽样画面的定性判断,仅供教练参考,不替代现场观察。">PitchLab 青训 · 由 <b>GitHub Copilot SDK</b> + <b>gpt-6.3-astra</b> 对训练视频抽帧分析生成。评分基于抽样画面的定性判断,仅供教练参考,不替代现场观察。</p>
 </footer>
 
 <div id="drawer" class="drawer" hidden>
@@ -108,6 +109,7 @@
     <p class="hint">片段为该时刻前后 8 秒(原画缩放至 720p)。标注框为关键帧时刻的球员位置。</p>
   </div>
 </div>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

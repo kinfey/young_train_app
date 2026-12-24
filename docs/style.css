@@ -121,3 +121,6 @@ input,select{font:inherit;padding:9px 10px;border:1px solid var(--bd);border-rad
 @media(max-width:560px){.top{padding:8px 12px;gap:8px}.brand span{font-size:16px}.nav a{padding:6px 9px}}
 
 body{overflow-x:hidden}.hero,.card,.pc{min-width:0}h1{overflow-wrap:anywhere}
+
+.lang{width:auto;padding:5px 8px;font-size:13px;background:var(--card2);border-radius:8px}
+@media(max-width:560px){.model{display:none}.lang{padding:4px 6px}}
