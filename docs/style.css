@@ -124,3 +124,17 @@ body{overflow-x:hidden}.hero,.card,.pc{min-width:0}h1{overflow-wrap:anywhere}
 
 .lang{width:auto;padding:5px 8px;font-size:13px;background:var(--card2);border-radius:8px}
 @media(max-width:560px){.model{display:none}.lang{padding:4px 6px}}
+
+.reel{margin-bottom:14px}
+.reel-stage{position:relative;background:#000;border-radius:10px;overflow:hidden}
+.reel-stage video{display:none}
+.reel-stage canvas{width:100%;display:block}
+.reel-ctl{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+.reel-time{margin-left:auto;color:#8aa596}
+.reel-tl{display:flex;gap:3px;margin-bottom:8px}
+.reel-tl button{flex:1;height:26px;border:2px solid transparent;border-radius:5px;cursor:pointer;color:#fff;font-size:10px;padding:0}
+.reel-tl .v-good{background:#16a34a}.reel-tl .v-issue{background:#dc2626}.reel-tl .v-pos{background:#0284c7}
+.reel-tl button.on{border-color:#fff}
+.reel-note{font-size:13px;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;margin-bottom:8px}
+.reel-h{margin:14px 0 8px}
+.lg.good{color:#86efac;border-color:#22c55e}.lg.issue{color:#fca5a5;border-color:#ef4444}

@@ -28,6 +28,7 @@ const DICT = {
   "关键片段": ["關鍵片段", "Key Clips"], "优点": ["優點", "Strengths"], "改进建议": ["改進建議", "Improvements"],
   "技术动作": ["技術動作", "Technique"], "环节位置": ["環節位置", "Segment position"], "安全风险": ["安全風險", "Safety risk"],
   "暂无片段数据": ["暫無片段數據", "No clip data"], "该球员在抽样画面中未能可靠定位": ["該球員在抽樣畫面中未能可靠定位", "This player could not be reliably located in the sampled frames"],
+  "放大球员": ["放大球員", "Zoom on player"], "分段片段": ["分段片段", "Individual clips"],
   "播放片段": ["播放片段", "Play clip"], "跳到主视频": ["跳到主視頻", "Jump in video"],
   "场地面积": ["場地面積", "Pitch area"], "人均活动面积": ["人均活動面積", "Area per player"], "上场人数": ["上場人數", "Players on pitch"], "人": ["人", "players"],
   "单队阵容": ["單隊陣容", "Squad size"], "比赛用球": ["比賽用球", "Match ball"], "#号球": ["#號球", "Size #"], "建议球数(技术环节)": ["建議球數(技術環節)", "Balls needed (technical)"], "个": ["個", "pcs"],

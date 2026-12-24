@@ -119,7 +119,7 @@ function openPlayer(id) {
   $("#drawer").hidden = false; document.body.style.overflow = "hidden"; $(".drawer-box").scrollTop = 0;
 }
 function closeDrawer() {
-  window.__openId = null; $("#drawer").hidden = true; document.body.style.overflow = ""; }
+  window.__openId = null; if (stopReel) stopReel(); $("#drawer").hidden = true; document.body.style.overflow = ""; }
 
 // ---------- 关键片段(定位 + 标注) ----------
 const imgCache = {};
@@ -156,12 +156,74 @@ async function drawClip(canvas, frame, box, kind) {
   g.beginPath(); g.arc(canvas.width - mw - 6 + (x + w / 2) * mw, 6 + (y + h / 2) * mh, 5, 0, Math.PI * 2); g.fill();
 }
 
+// ---------- 合成回放(球员全部片段连续播放 + 框图标注) ----------
+const VERDICT = { good: "#22c55e", issue: "#ef4444", pos: "#38bdf8" };
+function verdictOf(st) {
+  if (st.kind === "safety") return "issue";
+  if (st.kind === "tech") { const m = /\((?:[^)]*?)(\d+)\)/.exec(st.note); return m && +m[1] >= 80 ? "good" : "issue"; }
+  return "pos";
+}
+const VLABEL = () => ({ good: "✔ " + t("优点"), issue: "✖ " + t("问题"), pos: "▭ " + t("环节位置") });
+let stopReel = null;
+
+function renderReel(player, items, el) {
+  if (stopReel) stopReel();
+  items.forEach((it) => { it.v = verdictOf(it.st); });
+  el.innerHTML = `<div class="reel-stage"><video playsinline muted preload="auto"></video><canvas width="1280" height="720"></canvas></div>
+    <div class="reel-ctl"><button class="btn sm" type="button" data-rp>▶</button><button class="btn sm" type="button" data-rprev>⏮</button><button class="btn sm" type="button" data-rnext>⏭</button>
+      <label class="reel-zoom"><input type="checkbox" data-rz> ${t("放大球员")}</label><span class="reel-time"></span></div>
+    <div class="reel-tl">${items.map((it, i) => `<button type="button" data-ri="${i}" class="v-${it.v}" title="${mmss(it.f.t)}"><span>${mmss(it.f.t)}</span></button>`).join("")}</div>
+    <div class="reel-note"></div>
+    <div class="legend"><span class="lg good">✔ ${t("优点")}</span><span class="lg issue">✖ ${t("问题")}</span><span class="lg pos">▭ ${t("环节位置")}</span></div>`;
+  const vid = el.querySelector("video"), cv = el.querySelector("canvas"), g = cv.getContext("2d"), note = el.querySelector(".reel-note");
+  const zoom = el.querySelector("[data-rz]"), btn = el.querySelector("[data-rp]"), tm = el.querySelector(".reel-time");
+  const tl = [...el.querySelectorAll(".reel-tl button")];
+  let cur = 0, alive = true, raf = 0;
+  const load = (i, play = true) => {
+    cur = (i + items.length) % items.length; const it = items[cur];
+    vid.src = it.f.clip; vid.currentTime = 0; if (play) vid.play().catch(() => {});
+    tl.forEach((b, k) => b.classList.toggle("on", k === cur));
+    note.innerHTML = `<b style="color:${VERDICT[it.v]}">${VLABEL()[it.v]}</b> · <b>${mmss(it.f.t)}</b> ${it.seg ? "· " + esc(it.seg) : ""}
+      ${it.st.note ? `<div>${esc(it.st.note)}</div>` : ""}${it.st.fix ? `<div class="fix">${t("纠正")}: ${esc(it.st.fix)}</div>` : ""}`;
+  };
+  const draw = () => {
+    if (!alive) return; raf = requestAnimationFrame(draw);
+    const it = items[cur], [x, y, w, h] = it.b.bbox, W = cv.width, H = cv.height, c = VERDICT[it.v];
+    let sx = 0, sy = 0, sw = vid.videoWidth || W, sh = vid.videoHeight || H;
+    if (zoom.checked && sw) {
+      const cw = Math.max(sw * 0.3, w * sw * 6), ch = cw * 9 / 16, cx = (x + w / 2) * sw, cy = (y + h / 2) * sh;
+      sw = Math.min(sw, cw); sh = sw * 9 / 16; sx = Math.max(0, Math.min((vid.videoWidth) - sw, cx - sw / 2)); sy = Math.max(0, Math.min(vid.videoHeight - sh, cy - sh / 2));
+    }
+    if (vid.readyState >= 2) g.drawImage(vid, sx, sy, sw, sh, 0, 0, W, H); else { g.fillStyle = "#000"; g.fillRect(0, 0, W, H); }
+    const vw = vid.videoWidth || W, vh = vid.videoHeight || H, k = W / sw;
+    const bx = (x * vw - sx) * k, by = (y * vh - sy) * k, bw = w * vw * k, bh = h * vh * k, pad = 8;
+    g.lineWidth = 4; g.strokeStyle = c;
+    if (it.v === "issue") g.setLineDash([12, 7]);
+    g.strokeRect(bx - pad, by - pad, bw + pad * 2, bh + pad * 2); g.setLineDash([]);
+    const label = `${shortName(player.id)}  ${it.v === "good" ? "✔" : it.v === "issue" ? "✖" : ""} ${it.st.kind === "tech" ? (it.st.note || "").split(/[(:]/)[0].trim() : ""}`.trim();
+    g.font = "bold 24px sans-serif"; const lw = g.measureText(label).width + 16, ly = Math.max(0, by - pad - 32);
+    g.fillStyle = c; g.fillRect(bx - pad, ly, lw, 30); g.fillStyle = "#fff"; g.fillText(label, bx - pad + 8, ly + 23);
+    g.font = "bold 26px sans-serif"; g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(0, H - 40, 170, 40); g.fillStyle = "#fff"; g.fillText(`${cur + 1}/${items.length}  ${mmss(it.f.t)}`, 10, H - 11);
+    const tot = items.length * 8, pos = cur * 8 + (vid.currentTime || 0); tm.textContent = `${mmss(pos)} / ${mmss(tot)}`;
+    btn.textContent = vid.paused ? "▶" : "⏸";
+  };
+  vid.addEventListener("ended", () => { if (cur < items.length - 1) load(cur + 1); });
+  btn.addEventListener("click", () => (vid.paused ? vid.play() : vid.pause()));
+  el.querySelector("[data-rprev]").addEventListener("click", () => load(cur - 1));
+  el.querySelector("[data-rnext]").addEventListener("click", () => load(cur + 1));
+  tl.forEach((b) => b.addEventListener("click", () => load(+b.dataset.ri)));
+  stopReel = () => { alive = false; cancelAnimationFrame(raf); vid.pause(); vid.removeAttribute("src"); stopReel = null; };
+  load(0, false); draw();
+}
+
 const KIND = () => ({ tech: "◯ " + t("技术动作"), pos: "▭ " + t("环节位置"), safety: "⬚ " + t("安全风险") });
 function renderClips(player, el) {
   if (!ANN) { el.innerHTML = "<p class='hint'>"+t('暂无片段数据')+"</p>"; return; }
   const hits = ANN.frames.map((f) => ({ f, b: (f.boxes || []).find((b) => b.id === player.id && b.bbox && (b.confidence ?? 1) >= 0.5) })).filter((x) => x.b);
   if (!hits.length) { el.innerHTML = `<p class='hint'>${t("该球员在抽样画面中未能可靠定位")}</p>`; return; }
-  el.innerHTML = `<div class="legend"><span class="lg tech">◯ ${t("技术动作")}</span><span class="lg pos">▭ ${t("环节位置")}</span><span class="lg safety">⬚ ${t("安全风险")}</span></div><div class="clipgrid">${hits.map(() => `<figure class="clip"><canvas></canvas><figcaption></figcaption></figure>`).join("")}</div>`;
+  const items = hits.map(({ f, b }) => ({ f, b, st: styleFor(player, f.t), seg: segmentAt(f.t) })).sort((p, q) => p.f.t - q.f.t);
+  el.innerHTML = `<div id="reel" class="reel"></div><h4 class="reel-h">${t("分段片段")}</h4><div class="legend"><span class="lg tech">◯ ${t("技术动作")}</span><span class="lg pos">▭ ${t("环节位置")}</span><span class="lg safety">⬚ ${t("安全风险")}</span></div><div class="clipgrid">${hits.map(() => `<figure class="clip"><canvas></canvas><figcaption></figcaption></figure>`).join("")}</div>`;
+  renderReel(player, items, el.querySelector("#reel"));
   el.querySelectorAll(".clip").forEach(async (fig, i) => {
     const { f, b } = hits[i], st = styleFor(player, f.t), seg = segmentAt(f.t);
     await drawClip(fig.querySelector("canvas"), f, b, st.kind);
