@@ -96,21 +96,21 @@ function renderSafety() {
 function openPlayer(id) {
   window.__openId = id;
   const p = PLAYERS.find((x) => x.id === id); if (!p) return;
-  const pe = p.plan_execution || {}, t = p.technique || {}, q = p.quality || {}, s = p.safety || {};
-  const acts = (t.actions || []).map((a) => {
+  const pe = p.plan_execution || {}, tc = p.technique || {}, q = p.quality || {}, s = p.safety || {};
+  const acts = (tc.actions || []).map((a) => {
     const sd = num(a.standard);
     return `<div class="act ${sd != null && sd < 60 ? "low" : sd != null && sd < 80 ? "mid" : ""}"><b>${esc(a.action)}</b> · ${t("标准度")} ${sd ?? t("画面不足")}${a.time_s != null ? ` · <a href="#" class="seek" data-t="${a.time_s}" data-close>${mmss(a.time_s)}</a>` : ""}
       ${a.issue ? `<div>${t("问题")}: ${esc(a.issue)}</div>` : ""}${a.correction ? `<div class="fix">${t("纠正")}: ${esc(a.correction)}</div>` : ""}</div>`;
-  }).join("") || "<p class='hint'>${t('画面不足,无法判断')}</p>";
+  }).join("") || `<p class='hint'>${t('画面不足,无法判断')}</p>`;
   $("#drawerBody").innerHTML = `
     <div class="dh"><div class="av">${esc(shortName(p.id))}</div><div><h2>${esc(nm(p.id))}</h2><div class="chips"><span class="chip">${esc(p.role || t("未知"))}</span><span class="chip g">${t("综合")} ${overall(p) ?? "—"}</span></div></div></div>
     <div class="dgrid">
       <div class="box"><h3>${t("四维雷达")}</h3><svg id="pRadar" viewBox="0 0 300 260" class="radar"></svg></div>
       <div class="box"><h3>① ${t("计划执行率")}</h3>${bar(t("综合"), pe.score)}${bar(t("项目"), pe.project)}${bar(t("时长"), pe.duration)}${bar(t("顺序"), pe.order)}<p>${esc(pe.comment)}</p></div>
       <div class="box"><h3>③ ${t("完成质量")}</h3>${bar(t("完成率"), q.completion_rate)}${bar(t("对抗强度"), q.intensity)}<p>${esc(q.comment)}</p></div>
-      <div class="box"><h3>④ ${t("安全与纪律")} · ${show(s.score)}</h3>${(s.dangerous_moves || []).length ? s.dangerous_moves.map((d) => `<span class="chip bad">${esc(d)}</span>`).join(" ") : "<p class='hint'>${t('未发现危险动作')}</p>"}<p>${t("场地")}: ${esc(s.field_discipline)}<br>${t("集合秩序")}: ${esc(s.assembly_order)}<br>${esc(s.comment)}</p></div>
+      <div class="box"><h3>④ ${t("安全与纪律")} · ${show(s.score)}</h3>${(s.dangerous_moves || []).length ? s.dangerous_moves.map((d) => `<span class="chip bad">${esc(d)}</span>`).join(" ") : `<p class='hint'>${t('未发现危险动作')}</p>`}<p>${t("场地")}: ${esc(s.field_discipline)}<br>${t("集合秩序")}: ${esc(s.assembly_order)}<br>${esc(s.comment)}</p></div>
     </div>
-    <div class="box" style="margin-top:12px"><h3>② ${t("技术动作规范")} · ${show(t.score)}</h3>${acts}</div>
+    <div class="box" style="margin-top:12px"><h3>② ${t("技术动作规范")} · ${show(tc.score)}</h3>${acts}</div>
     <div class="box" style="margin-top:12px"><h3>${t("关键片段")}</h3><div class="clips" id="clipsBox"></div></div>
     <div class="dgrid" style="margin-top:12px"><div class="box"><h3>${t("优点")}</h3>${list(p.strengths)}</div><div class="box"><h3>${t("改进建议")}</h3>${list(p.improvements)}</div></div>`;
   const d = dims(p), sc = DATA.result.session?.scores || {};
