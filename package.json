@@ -1,0 +1,7 @@
+{
+  "name": "young-train-app",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "start": "env -u COPILOT_CLI_PATH node server.js" },
+  "dependencies": { "@github/copilot-sdk": "^1.0.34", "express": "^5.0.0", "multer": "^2.0.0" }
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07110c">
+<title>PitchLab 青训 · 足球训练视频智能分析平台</title>
+<meta name="description" content="基于 GitHub Copilot SDK + gpt-6.3-astra 的青训训练视频逐球员分析:计划执行率、技术动作规范、完成质量、安全纪律。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#overview"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6.5l4 2.9-1.5 4.7h-5L8 9.4z" fill="currentColor"/><path d="M12 6.5V2.6M16 9.4l3.7-1.2M14.5 14.1l2.3 3.2M9.5 14.1l-2.3 3.2M8 9.4L4.3 8.2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg><span>PitchLab<b>青训</b></span></a>
+  <nav class="nav" id="nav">
+    <a href="#overview" class="on">总览</a>
+    <a href="#players">球员</a>
+    <a href="#safety">安全</a>
+    <a href="#advice">建议</a>
+    <a href="#pitch">七人场</a>
+  </nav>
+  <span class="model" id="modelTag">gpt-6.3-astra</span>
+</header>
+
+<main>
+<section id="overview" class="hero">
+  <p class="eyebrow">TRAINING SESSION REPORT · U12</p>
+  <h1 id="drillName">加载分析报告…</h1>
+  <div class="chips" id="heroChips"></div>
+  <p class="lead" id="drillNote"></p>
+</section>
+
+<section class="grid2">
+  <div class="card media">
+    <div class="card-h"><h2>训练视频</h2><span class="tag">480p</span></div>
+    <video id="mainVideo" src="video/training-480p.mp4" poster="media/dji/f01.jpg" controls playsinline preload="metadata"></video>
+    <div class="timeline" id="timeline" aria-label="训练环节时间线"></div>
+    <div class="tl-legend" id="tlLegend"></div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h2>四维评分</h2><span class="tag">定性估分</span></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="radar-wrap"><svg id="teamRadar" viewBox="0 0 300 260" class="radar"></svg></div>
+  </div>
+</section>
+
+<section class="grid2">
+  <div class="card">
+    <div class="card-h"><h2>① 计划执行率</h2></div>
+    <div id="planBars"></div>
+    <ul class="list" id="planFindings"></ul>
+  </div>
+  <div class="card">
+    <div class="card-h"><h2>训练环节</h2></div>
+    <div class="tablewrap"><table id="segTable"></table></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h"><h2>全队表现热力图</h2><span class="tag">点击表头排序 · 点击球员查看详情</span></div>
+  <div class="tablewrap"><table class="heat" id="heat"></table></div>
+</section>
+
+<section id="players" class="block">
+  <div class="sec-h"><h2>球员逐人分析</h2><div class="seg" id="sortSeg"><button class="on" data-k="overall">综合</button><button data-k="plan">计划</button><button data-k="tech">技术</button><button data-k="quality">质量</button><button data-k="safety">安全</button></div></div>
+  <div class="roster" id="roster"></div>
+</section>
+
+<section id="safety" class="card">
+  <div class="card-h"><h2>④ 安全与纪律</h2></div>
+  <div id="safetyBody"></div>
+</section>
+
+<section id="advice" class="grid2">
+  <div class="card"><div class="card-h"><h2>本场改进建议</h2></div><ol class="list num" id="improvements"></ol></div>
+  <div class="card"><div class="card-h"><h2>下一场训练建议</h2></div><div class="tablewrap"><table id="nextPlan"></table></div></div>
+</section>
+
+<section id="pitch" class="card">
+  <div class="card-h"><h2>标准七人制场地测算</h2><span class="tag">估算 · 以当地足协标准为准</span></div>
+  <div class="form">
+    <label>年龄组<select id="pAge"><option>U8</option><option>U10</option><option selected>U12</option><option>U14</option></select></label>
+    <label>场地长(m)<input id="pL" type="number" value="55"></label>
+    <label>场地宽(m)<input id="pW" type="number" value="37"></label>
+    <label>每队上场<input id="pN" type="number" value="7" min="3" max="7"></label>
+    <label>每队替补<input id="pS" type="number" value="3" min="0"></label>
+    <label>训练时长(分钟)<input id="pT" type="number" value="60"></label>
+  </div>
+  <div class="metrics" id="pitchOut"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <p>PitchLab 青训 · 由 <b>GitHub Copilot SDK</b> + <b>gpt-6.3-astra</b> 对训练视频抽帧分析生成。评分基于抽样画面的定性判断,仅供教练参考,不替代现场观察。</p>
+</footer>
+
+<div id="drawer" class="drawer" hidden>
+  <div class="drawer-bg" data-close></div>
+  <aside class="drawer-box" role="dialog" aria-modal="true">
+    <button class="x" data-close aria-label="关闭">×</button>
+    <div id="drawerBody"></div>
+  </aside>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="mbox">
+    <div class="card-h"><b id="modalTitle"></b><button id="modalClose" class="btn sm" type="button">关闭</button></div>
+    <video id="modalVideo" controls playsinline muted></video>
+    <p class="hint">片段为该时刻前后 8 秒(原画缩放至 720p)。标注框为关键帧时刻的球员位置。</p>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
