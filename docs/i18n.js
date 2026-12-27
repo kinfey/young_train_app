@@ -1,5 +1,6 @@
 // key = 简体中文原文; value = [繁體中文, English]
 const DICT = {
+  "首页": ["首頁", "Home"],
   "总览": ["總覽", "Overview"], "球员": ["球員", "Players"], "安全": ["安全", "Safety"], "建议": ["建議", "Advice"], "七人场": ["七人場", "7-a-side"],
   "加载分析报告…": ["載入分析報告…", "Loading report…"],
   "训练视频": ["訓練視頻", "Training Video"], "四维评分": ["四維評分", "Four-Dimension Scores"], "定性估分": ["定性估分", "Qualitative estimate"],

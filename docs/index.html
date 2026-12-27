@@ -4,112 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07110c">
-<title>PitchLab 青训 · 足球训练视频智能分析平台</title>
-<meta name="description" content="基于 GitHub Copilot SDK + gpt-6.3-astra 的青训训练视频逐球员分析:计划执行率、技术动作规范、完成质量、安全纪律。">
+<title>PitchLab 青训 · 足球智能分析平台</title>
 <link rel="stylesheet" href="style.css">
+<style>
+.home{max-width:1040px;margin:0 auto;padding:56px 18px 40px}
+.home h1{font-size:clamp(28px,5vw,46px)}
+.choices{display:grid;gap:18px;grid-template-columns:1fr;margin-top:28px}
+@media(min-width:820px){.choices{grid-template-columns:1fr 1fr}}
+.choice{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:20px;border:1px solid var(--bd);background:linear-gradient(160deg,var(--card2),var(--bg2));transition:.18s;min-height:250px}
+.choice:hover{transform:translateY(-3px);border-color:#365c20;box-shadow:0 12px 40px #0008}
+.choice .ic{font-size:40px;line-height:1}
+.choice h2{font-size:24px;margin:4px 0 0}
+.choice p{margin:0;color:var(--mut)}
+.choice ul{margin:4px 0 0;padding-left:18px;color:#cfe3d6;font-size:14px}
+.choice .go{margin-top:auto;color:var(--lime);font-weight:700}
+</style>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#overview"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6.5l4 2.9-1.5 4.7h-5L8 9.4z" fill="currentColor"/><path d="M12 6.5V2.6M16 9.4l3.7-1.2M14.5 14.1l2.3 3.2M9.5 14.1l-2.3 3.2M8 9.4L4.3 8.2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg><span>PitchLab<b>青训</b></span></a>
-  <nav class="nav" id="nav">
-    <a href="#overview" class="on">总览</a>
-    <a href="#players">球员</a>
-    <a href="#safety">安全</a>
-    <a href="#advice">建议</a>
-    <a href="#pitch">七人场</a>
-  </nav>
-  <span class="model" id="modelTag">gpt-6.3-astra</span>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6.5l4 2.9-1.5 4.7h-5L8 9.4z" fill="currentColor"/><path d="M12 6.5V2.6M16 9.4l3.7-1.2M14.5 14.1l2.3 3.2M9.5 14.1l-2.3 3.2M8 9.4L4.3 8.2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg><span>PitchLab<b>青训</b></span></a>
+  <span class="model" style="display:inline;margin-left:auto">gpt-6.3-astra</span>
   <select id="lang" class="lang" aria-label="Language"></select>
 </header>
-
-<main>
-<section id="overview" class="hero">
-  <p class="eyebrow">TRAINING SESSION REPORT · U12</p>
-  <h1 id="drillName">加载分析报告…</h1>
-  <div class="chips" id="heroChips"></div>
-  <p class="lead" id="drillNote"></p>
-</section>
-
-<section class="grid2">
-  <div class="card media">
-    <div class="card-h"><h2>训练视频</h2><span class="tag">480p</span></div>
-    <video id="mainVideo" src="video/training-480p.mp4" poster="media/dji/f01.jpg" controls playsinline preload="metadata"></video>
-    <div class="timeline" id="timeline" aria-label="训练环节时间线"></div>
-    <div class="tl-legend" id="tlLegend"></div>
+<main class="home">
+  <p class="eyebrow">PITCHLAB · GITHUB COPILOT SDK + GPT-6.3-ASTRA</p>
+  <h1 data-i="title">请选择分析模式</h1>
+  <p class="lead" data-i="lead">基于视频的青训足球智能分析:训练课逐人评估,或 7 vs 7 比赛重温(阵型 / 跑位 / 跑动距离 / 逐人建议)。</p>
+  <div class="choices">
+    <a class="choice" href="training.html">
+      <span class="ic">⚽</span>
+      <h2 data-i="t1">足球训练</h2>
+      <p data-i="t1d">训练视频抽帧分析,逐球员评估四个维度。</p>
+      <ul><li data-i="t1a">计划执行率 / 技术动作规范</li><li data-i="t1b">训练完成质量 / 安全与纪律</li><li data-i="t1c">每名球员关键片段与纠正建议</li></ul>
+      <span class="go" data-i="go">进入 →</span>
+    </a>
+    <a class="choice" href="match.html">
+      <span class="ic">🏟️</span>
+      <h2 data-i="m1">7 vs 7 比赛重温</h2>
+      <p data-i="m1d">红白两队比赛视频(上/下半场)的战术复盘。</p>
+      <ul><li data-i="m1a">七人制球场模拟 · 视频叠加站位与阵型折线</li><li data-i="m1b">每名球员跑位轨迹与跑动距离测算</li><li data-i="m1c">两队优劣势、问题与逐人片段建议</li></ul>
+      <span class="go" data-i="go">进入 →</span>
+    </a>
   </div>
-  <div class="card">
-    <div class="card-h"><h2>四维评分</h2><span class="tag">定性估分</span></div>
-    <div class="kpis" id="kpis"></div>
-    <div class="radar-wrap"><svg id="teamRadar" viewBox="0 0 300 260" class="radar"></svg></div>
-  </div>
-</section>
-
-<section class="grid2">
-  <div class="card">
-    <div class="card-h"><h2>① 计划执行率</h2></div>
-    <div id="planBars"></div>
-    <ul class="list" id="planFindings"></ul>
-  </div>
-  <div class="card">
-    <div class="card-h"><h2>训练环节</h2></div>
-    <div class="tablewrap"><table id="segTable"></table></div>
-  </div>
-</section>
-
-<section class="card">
-  <div class="card-h"><h2>全队表现热力图</h2><span class="tag">点击表头排序 · 点击球员查看详情</span></div>
-  <div class="tablewrap"><table class="heat" id="heat"></table></div>
-</section>
-
-<section id="players" class="block">
-  <div class="sec-h"><h2>球员逐人分析</h2><div class="seg" id="sortSeg"><button class="on" data-k="overall">综合</button><button data-k="plan">计划</button><button data-k="tech">技术</button><button data-k="quality">质量</button><button data-k="safety">安全</button></div></div>
-  <div class="roster" id="roster"></div>
-</section>
-
-<section id="safety" class="card">
-  <div class="card-h"><h2>④ 安全与纪律</h2></div>
-  <div id="safetyBody"></div>
-</section>
-
-<section id="advice" class="grid2">
-  <div class="card"><div class="card-h"><h2>本场改进建议</h2></div><ol class="list num" id="improvements"></ol></div>
-  <div class="card"><div class="card-h"><h2>下一场训练建议</h2></div><div class="tablewrap"><table id="nextPlan"></table></div></div>
-</section>
-
-<section id="pitch" class="card">
-  <div class="card-h"><h2>标准七人制场地测算</h2><span class="tag">估算 · 以当地足协标准为准</span></div>
-  <div class="form">
-    <label>年龄组<select id="pAge"><option>U8</option><option>U10</option><option selected>U12</option><option>U14</option></select></label>
-    <label>场地长(m)<input id="pL" type="number" value="55"></label>
-    <label>场地宽(m)<input id="pW" type="number" value="37"></label>
-    <label>每队上场<input id="pN" type="number" value="7" min="3" max="7"></label>
-    <label>每队替补<input id="pS" type="number" value="3" min="0"></label>
-    <label>训练时长(分钟)<input id="pT" type="number" value="60"></label>
-  </div>
-  <div class="metrics" id="pitchOut"></div>
-</section>
 </main>
-
-<footer class="foot">
-  <p id="footText" data-zh="PitchLab 青训 · 由 <b>GitHub Copilot SDK</b> + <b>gpt-6.3-astra</b> 对训练视频抽帧分析生成。评分基于抽样画面的定性判断,仅供教练参考,不替代现场观察。">PitchLab 青训 · 由 <b>GitHub Copilot SDK</b> + <b>gpt-6.3-astra</b> 对训练视频抽帧分析生成。评分基于抽样画面的定性判断,仅供教练参考,不替代现场观察。</p>
-</footer>
-
-<div id="drawer" class="drawer" hidden>
-  <div class="drawer-bg" data-close></div>
-  <aside class="drawer-box" role="dialog" aria-modal="true">
-    <button class="x" data-close aria-label="关闭">×</button>
-    <div id="drawerBody"></div>
-  </aside>
-</div>
-
-<div id="modal" class="modal" hidden>
-  <div class="mbox">
-    <div class="card-h"><b id="modalTitle"></b><button id="modalClose" class="btn sm" type="button">关闭</button></div>
-    <video id="modalVideo" controls playsinline muted></video>
-    <p class="hint">片段为该时刻前后 8 秒(原画缩放至 720p)。标注框为关键帧时刻的球员位置。</p>
-  </div>
-</div>
-<script src="i18n.js"></script>
-<script src="app.js"></script>
+<script>
+const D = {
+  title: ["请选择分析模式", "請選擇分析模式", "Choose an analysis mode"],
+  lead: ["基于视频的青训足球智能分析:训练课逐人评估,或 7 vs 7 比赛重温(阵型 / 跑位 / 跑动距离 / 逐人建议)。", "基於視頻的青訓足球智能分析:訓練課逐人評估,或 7 vs 7 比賽重溫(陣型 / 跑位 / 跑動距離 / 逐人建議)。", "Video-based youth football analysis: per-player training assessment, or 7 vs 7 match review (formation / movement / distance / per-player advice)."],
+  t1: ["足球训练", "足球訓練", "Football Training"],
+  t1d: ["训练视频抽帧分析,逐球员评估四个维度。", "訓練視頻抽幀分析,逐球員評估四個維度。", "Sampled-frame analysis of training videos, four dimensions per player."],
+  t1a: ["计划执行率 / 技术动作规范", "計劃執行率 / 技術動作規範", "Plan execution / technical execution"],
+  t1b: ["训练完成质量 / 安全与纪律", "訓練完成質量 / 安全與紀律", "Completion quality / safety & discipline"],
+  t1c: ["每名球员关键片段与纠正建议", "每名球員關鍵片段與糾正建議", "Key clips and corrections for every player"],
+  m1: ["7 vs 7 比赛重温", "7 vs 7 比賽重溫", "7 vs 7 Match Review"],
+  m1d: ["红白两队比赛视频(上/下半场)的战术复盘。", "紅白兩隊比賽視頻(上/下半場)的戰術復盤。", "Tactical review of the red vs white match (both halves)."],
+  m1a: ["七人制球场模拟 · 视频叠加站位与阵型折线", "七人制球場模擬 · 視頻疊加站位與陣型折線", "7-a-side pitch simulation · positions and formation lines over video"],
+  m1b: ["每名球员跑位轨迹与跑动距离测算", "每名球員跑位軌跡與跑動距離測算", "Movement trails and estimated running distance per player"],
+  m1c: ["两队优劣势、问题与逐人片段建议", "兩隊優劣勢、問題與逐人片段建議", "Team strengths and problems, per-player clip advice"],
+  go: ["进入 →", "進入 →", "Enter →"],
+};
+const L = { "zh-Hans": "简体中文", "zh-Hant": "繁體中文", en: "English" }, idx = { "zh-Hans": 0, "zh-Hant": 1, en: 2 };
+const sel = document.getElementById("lang");
+sel.innerHTML = Object.entries(L).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+const nav = (navigator.language || "").toLowerCase();
+let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang");
+if (!L[lang]) lang = nav.startsWith("zh") ? (/tw|hk|mo|hant/.test(nav) ? "zh-Hant" : "zh-Hans") : "en";
+function apply() {
+  sel.value = lang; localStorage.setItem("lang", lang);
+  document.querySelectorAll("[data-i]").forEach((e) => (e.textContent = D[e.dataset.i][idx[lang]]));
+  document.documentElement.lang = lang === "en" ? "en" : lang === "zh-Hant" ? "zh-Hant" : "zh-CN";
+}
+sel.onchange = () => { lang = sel.value; apply(); };
+apply();
+</script>
 </body>
 </html>

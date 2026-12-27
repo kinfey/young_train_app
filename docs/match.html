@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07110c">
+<title>PitchLab 青训 · 7 vs 7 比赛重温</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="match.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6.5l4 2.9-1.5 4.7h-5L8 9.4z" fill="currentColor"/><path d="M12 6.5V2.6M16 9.4l3.7-1.2M14.5 14.1l2.3 3.2M9.5 14.1l-2.3 3.2M8 9.4L4.3 8.2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg><span>PitchLab<b>青训</b></span></a>
+  <nav class="nav" id="nav">
+    <a href="index.html" data-i="home">首页</a>
+    <a href="#replay" class="on" data-i="nReplay">比赛回放</a>
+    <a href="#teams" data-i="nTeams">两队分析</a>
+    <a href="#distance" data-i="nDist">跑动距离</a>
+    <a href="#players" data-i="nPlayers">球员</a>
+  </nav>
+  <span class="model" id="modelTag" style="display:inline">gpt-6.3-astra</span>
+  <select id="lang" class="lang" aria-label="Language"></select>
+</header>
+
+<main>
+<section class="hero">
+  <p class="eyebrow" data-i="eyebrow">7 VS 7 MATCH REVIEW · RED VS WHITE</p>
+  <h1 id="mTitle">…</h1>
+  <div class="chips" id="mChips"></div>
+  <p class="lead" id="mLead"></p>
+</section>
+
+<section id="replay" class="card">
+  <div class="card-h"><h2 data-i="hReplay">比赛回放 · 站位与阵型折线</h2><span class="tag">480p · Metal (VideoToolbox)</span></div>
+  <div class="seg" id="partSeg"></div>
+  <div class="replay">
+    <div class="vbox">
+      <div class="vwrap"><video id="mv" controls playsinline preload="metadata"></video><canvas id="ov"></canvas></div>
+      <div class="toggles" id="toggles"></div>
+      <p class="hint" data-i="overlayHint"></p>
+    </div>
+    <div class="side">
+      <canvas id="mini" width="660" height="440"></canvas>
+      <div class="legend"><span><i class="dot r"></i><b data-i="red"></b></span><span><i class="dot w"></i><b data-i="white"></b></span><span class="muted" id="clock"></span></div>
+      <div class="sel-note" id="selNote"></div>
+    </div>
+  </div>
+</section>
+
+<section id="teams"><div id="teamCards" class="two"></div></section>
+
+<section id="matchup" class="card"><div class="card-h"><h2 data-i="hMatch"></h2></div><div id="matchBody"></div></section>
+
+<section id="distance" class="card">
+  <div class="card-h"><h2 data-i="hDist"></h2><span class="tag" data-i="distTag"></span></div>
+  <div id="distBody"></div>
+  <p class="hint" id="distNote"></p>
+</section>
+
+<section id="players" class="block">
+  <div class="sec-h"><h2 data-i="hPlayers"></h2><div class="seg" id="teamFilter"></div></div>
+  <div class="mroster" id="roster"></div>
+</section>
+</main>
+
+<footer class="foot"><p id="footText"></p></footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="mbox">
+    <div class="card-h"><b id="modalTitle"></b><button id="modalClose" class="btn sm" type="button" data-i="close"></button></div>
+    <div class="vwrap"><video id="cv" controls playsinline muted></video><canvas id="cov"></canvas></div>
+    <p class="hint" id="modalHint"></p>
+  </div>
+</div>
+<script src="match.js"></script>
+</body>
+</html>
