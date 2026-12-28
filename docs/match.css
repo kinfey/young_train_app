@@ -50,3 +50,12 @@
 .mstats b{display:block;font-size:14px;color:var(--tx)}
 .mbtn{margin-top:8px}
 #cv{max-height:70vh}
+.evidence-warning{border-left:4px solid #facc15;background:#352b12;padding:12px;color:#fef08a}
+.annotation-table{overflow-x:auto;margin-top:12px}
+.annotation-table table{width:100%;border-collapse:collapse;font-size:13px}
+.annotation-table th,.annotation-table td{text-align:left;border-bottom:1px solid var(--bd);padding:8px;min-width:70px}
+.inference-heat { width: 180px; min-width: 140px; height: 120px; background: #163323; border: 1px solid #4b6355; }
+.inference-role { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #b28a4366; }
+.inference-role small { white-space: nowrap; opacity: .75; }
+#inferences { border: 2px solid #b28a43; }
+#inferences > div > h2 { color: #e5b96a; }

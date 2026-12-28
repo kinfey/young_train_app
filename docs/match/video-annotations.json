@@ -1,0 +1,148 @@
+{
+  "version": 2,
+  "matchId": "red-white-7v7-v1",
+  "source": "video",
+  "roster": [
+    {"id":"red_1","team":"red","label":"红·门将临时位","identityStatus":"unconfirmed","jerseyNumber":null},
+    {"id":"red_2","team":"red","label":"红·后卫临时位A","identityStatus":"unconfirmed","jerseyNumber":null},
+    {"id":"red_3","team":"red","label":"红·后卫临时位B","identityStatus":"unconfirmed","jerseyNumber":null},
+    {"id":"red_4","team":"red","label":"红·中场临时位A","identityStatus":"unconfirmed","jerseyNumber":null},
+    {"id":"red_5","team":"red","label":"红·中场临时位B","identityStatus":"unconfirmed","jerseyNumber":null},
+    {"id":"red_6","team":"red","label":"红·中场临时位C","identityStatus":"unconfirmed","jerseyNumber":null},
+    {"id":"red_7","team":"red","label":"红·前锋临时位","identityStatus":"unconfirmed","jerseyNumber":null},
+    {"id":"white_1","team":"white","label":"白·门将临时位","identityStatus":"unconfirmed","jerseyNumber":null},
+    {"id":"white_2","team":"white","label":"白·后卫临时位A","identityStatus":"unconfirmed","jerseyNumber":null},
+    {"id":"white_3","team":"white","label":"白·后卫临时位B","identityStatus":"unconfirmed","jerseyNumber":null},
+    {"id":"white_4","team":"white","label":"白·中场临时位A","identityStatus":"unconfirmed","jerseyNumber":null},
+    {"id":"white_5","team":"white","label":"白·中场临时位B","identityStatus":"unconfirmed","jerseyNumber":null},
+    {"id":"white_6","team":"white","label":"白·中场临时位C","identityStatus":"unconfirmed","jerseyNumber":null},
+    {"id":"white_7","team":"white","label":"白·前锋临时位","identityStatus":"unconfirmed","jerseyNumber":null}
+  ],
+  "events": [],
+  "teamEvents": [
+    {
+      "id": "white-pressure-clip-6.5",
+      "type": "defense",
+      "action": "press",
+      "team": "white",
+      "playerId": null,
+      "jerseyNumber": null,
+      "part": 1,
+      "time_s": 34.5,
+      "end_s": 35.5,
+      "video": "match/clips/white_7.mp4",
+      "evidenceTime_s": 6.5,
+      "confidence": "medium",
+      "outcome": "success",
+      "note": "实际查看剪辑 6.5–7.5s（叠字约上半场 0:34–0:35）：左侧白衣球员上抢红衣持球者，球离开红衣球员后进入中间白衣球员脚下，后者随后向右出球。只确认白队压迫后夺回球权，不将上抢者或接球者认定为中锋，也不记为中锋抢断或反击。时间按既有clip.start=28映射，证据仍以本剪辑为准，不把叠加圈或点评当作身份依据。"
+    },
+    {
+      "id": "white-pass-clip-7.5",
+      "type": "pass",
+      "team": "white",
+      "playerId": null,
+      "jerseyNumber": null,
+      "part": 1,
+      "time_s": 35.5,
+      "end_s": 36.75,
+      "video": "match/clips/white_7.mp4",
+      "evidenceTime_s": 7.5,
+      "confidence": "medium",
+      "outcome": "success",
+      "note": "实际查看剪辑 7.5–8.75s：中间白衣球员向画面右侧送出地滚球，右侧白衣队友接球并继续带球。仅统计一次完成传球；无法独立确认球员身份、进攻方向和完整控球回合，故不同时计为推进、组织发起进攻或反击。"
+    },
+    {
+      "id": "red-shot-p3-999.5",
+      "type": "shot",
+      "team": "red",
+      "playerId": null,
+      "jerseyNumber": null,
+      "part": 3,
+      "time_s": 999.5,
+      "end_s": 1002.5,
+      "video": "match/video/p3.repaired.mp4",
+      "evidenceTime_s": 999.5,
+      "confidence": "medium",
+      "outcome": "saved",
+      "note": "复核996–1005.5s每0.5秒画面：红衣进攻者向左侧球门方向出脚攻门，近端深蓝衣门将在1000–1000.5s下地，随后倒地控制来球并于1002.5s起身。记录一次被扑救射门。射手号码及完整控球回合起点无法确认，不归入前锋位置槽或推断反击。"
+    },
+    {
+      "id": "red-shot-p4-315.5",
+      "type": "shot",
+      "team": "red",
+      "playerId": null,
+      "jerseyNumber": null,
+      "part": 4,
+      "time_s": 315.5,
+      "end_s": 318,
+      "video": "match/video/p4.mp4",
+      "evidenceTime_s": 315.5,
+      "confidence": "medium",
+      "outcome": "unknown",
+      "note": "复核308–319.5s每0.5秒画面：红衣球员推进到近端禁区后向左侧球门攻门，316–317s门将横移并下沉，球随后出现在门将左侧。能确认攻门，不能可靠区分偏出、触碰后偏出或越过门线，结果待确认，不计入射正率或转化率分母。"
+    },
+    {
+      "id": "red-shot-p4-427",
+      "type": "shot",
+      "team": "red",
+      "playerId": null,
+      "jerseyNumber": null,
+      "part": 4,
+      "time_s": 427,
+      "end_s": 428.5,
+      "video": "match/video/p4.mp4",
+      "evidenceTime_s": 427,
+      "confidence": "medium",
+      "outcome": "saved",
+      "note": "复核424–435.5s每0.5秒画面：禁区中路红衣球员向近端球门攻门，427.5s来球到门将面前，门将下地阻挡后球于428–428.5s弹回禁区。仅记录这次被扑救射门，后续混战和球门线结果未能确认，不能据此判断该回合最终是否进球。"
+    },
+    {
+      "id": "red-shot-p4-619",
+      "type": "shot",
+      "team": "red",
+      "playerId": null,
+      "jerseyNumber": null,
+      "part": 4,
+      "time_s": 619,
+      "end_s": 623.5,
+      "video": "match/video/p4.mp4",
+      "evidenceTime_s": 619,
+      "confidence": "medium",
+      "outcome": "saved",
+      "note": "复核614–625.5s每0.5秒画面：禁区内红衣进攻者在白衣防守者身旁向左侧近端球门攻门，门将619.5–620s侧扑下地，随后将球控制在身前并起身。记录一次被扑救射门；号码、组织来源与射手是否为单中锋均不确认。"
+    }
+  ],
+  "review": {
+    "status": "partial",
+    "summary": {
+      "zh-Hans": "视频抽样与局部密集复核，仍非全场穷举统计。p1/p3已修复索引并转码，保留原片；316.8–319.68秒不可恢复，以黑帧表示，不作比赛证据。新增红队射门标签；白队压迫夺回及传球标签保留。所有汇总由标签计算，球员和号码未知，不分摊到位置槽。名册显示红白各7个待核实临时条目，尚未完成14人身份对应。零标签不等于比赛零发生，无有效分母显示 —。",
+      "zh-Hant": "視頻抽樣與局部密集複核，仍非全場窮舉統計。p1/p3已修復索引並轉碼，保留原片；316.8–319.68秒不可恢復，以黑幀表示。新增紅隊射門標籤，保留白隊壓迫奪回及傳球。彙總由標籤計算，身份未知不分攤到位置槽。名冊為紅白各7個待核實臨時條目，尚未完成14人身份對應。零標籤不等於零發生，無分母顯示 —。",
+      "en": "Sampled and locally dense review, not exhaustive full-match statistics. p1/p3 were index-repaired and transcoded; originals are retained. Unrecoverable 316.8–319.68s intervals are black, not match evidence. Red shot tags supplement white press/pass tags. Totals derive only from tags; unidentified players are not allocated to positional slots. The roster has seven unconfirmed entries per team, not 14 verified identities. No eligible denominator is —."
+    },
+    "method": "直接使用ffmpeg解码本地视频并实际查看图像。初轮为20秒抽样及局部1–4fps复核；修复p1/p3后，四段均重新生成每2秒一帧的联系表（每段608帧），查看p1/p2部分联系表与p3/p4全部联系表。另实际查看p3 438–448.5、996–1005.5及p4 308–319.5、424–435.5、614–625.5秒的0.5秒间隔连续抽帧。抽帧生成不等于完整观看；尚未完成四段每个控球回合的连续复核，不可推算全场总数或比较两队表现。",
+    "videos": [
+      {"video":"match/video/p1.repaired.mp4","original":"match/video/p1.mp4","duration_s":1214.72,"firstDecodedPTS_s":0,"generatedSampleFrames":608,"sampleInterval_s":2,"unavailableIntervals_s":[[316.8,319.68]],"audit":"match/video/p1.repaired.audit.json","reviewCoverage":"partial contact-sheet inspection"},
+      {"video":"match/video/p2.mp4","duration_s":1214.72,"firstDecodedPTS_s":0,"generatedSampleFrames":608,"sampleInterval_s":2,"reviewCoverage":"partial contact-sheet inspection"},
+      {"video":"match/video/p3.repaired.mp4","original":"match/video/p3.mp4","duration_s":1214.72,"firstDecodedPTS_s":0,"generatedSampleFrames":608,"sampleInterval_s":2,"unavailableIntervals_s":[[316.84,319.68]],"audit":"match/video/p3.repaired.audit.json","reviewCoverage":"all two-second contact sheets; selected half-second sequences"},
+      {"video":"match/video/p4.mp4","duration_s":1214.72,"firstDecodedPTS_s":0,"generatedSampleFrames":608,"sampleInterval_s":2,"reviewCoverage":"all two-second contact sheets; selected half-second sequences"}
+    ],
+    "excluded": [
+      {
+        "video": "match/clips/white_7.mp4",
+        "start_s": 0,
+        "end_s": 11,
+        "candidate": "单中锋回撤",
+        "confidence": "low",
+        "reason": "看到白衣球员随争抢移动并转向，但黄色圈、位置槽和底部点评为既有生成叠加，不是独立身份与防守方向证据；不能确认是同一单中锋主动回撤。故剔除回撤标签，而非把争抢结果猜为成功/失败。"
+      }
+    ],
+    "limitations": [
+      "480p远景下球与球员较小、遮挡频繁，white_7/red_7是位置槽，不是已核实球衣号码。",
+      "即使每2秒抽帧仍可能漏掉触球、射门和完整事件；局部半秒复核的成功率仅描述这些标签，不代表全场或球队能力。",
+      "p1/p3通过索引修复恢复大部分前段；316.8–319.68秒仍缺失，不用黑帧判断事件。剪辑时间映射沿用clip.start=28，未对修复原段逐帧对齐。",
+      "未确认完整进攻回合和组织链，不能由射门自动推算进攻次数、进攻成功率或组织发起进攻率；射门转化和射正率仅以结果明确标签为分母，样本有明显选择偏差。",
+      "14个名册条目是待核实位置，不是已识别的14个人。未核实阵容、号码与换人信息，身份不明事件全部留在未知球员栏；逐球员零值表示无有效归属样本。",
+      "尚未完成全场逐回合穷举；不能声称统计了每一次回撤、每脚传球、全部射门或所有球员的真实全场数据。"
+    ]
+  }
+}

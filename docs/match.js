@@ -1,4 +1,6 @@
 // PitchLab · 7 vs 7 比赛重温
+import { createEvidencePanel } from "./match-evidence.js";
+import { loadInference } from "./match-inference-view.js";
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -7,6 +9,9 @@ const TEAM_COL = { red: "#ef4444", white: "#f8fafc" };
 // ---------- 多语言 ----------
 const LANGS = { "zh-Hans": "简体中文", "zh-Hant": "繁體中文", en: "English" };
 const UI = {
+  nInference: ["推断（粗略）", "推斷（粗略）", "Rough inference"],
+  nEvidence: ["攻防数据", "攻防資料", "Attack / defense evidence"],
+  qualitativeHint: ["以下原有分析来自抽样帧，属于待验证的定性观察，不是事件统计结论。确认统计与粗略推断在上方分开展示。", "以下原有分析來自抽樣幀，屬於待驗證的定性觀察，不是事件統計結論。確認統計與粗略推斷在上方分開展示。", "The original analysis below is qualitative and based on sampled frames, not event counts. Confirmed statistics and rough inference are shown separately above."],
   home: ["首页", "首頁", "Home"], nReplay: ["比赛回放", "比賽回放", "Replay"], nTeams: ["两队分析", "兩隊分析", "Teams"], nDist: ["跑动距离", "跑動距離", "Distance"], nPlayers: ["球员", "球員", "Players"],
   eyebrow: ["7 VS 7 MATCH REVIEW · 红 VS 白", "7 VS 7 MATCH REVIEW · 紅 VS 白", "7 VS 7 MATCH REVIEW · RED VS WHITE"],
   hReplay: ["比赛回放 · 站位与阵型折线", "比賽回放 · 站位與陣型折線", "Replay · positions & formation lines"],
@@ -18,7 +23,7 @@ const UI = {
   half1: ["上半场", "上半場", "1st half"], half2: ["下半场", "下半場", "2nd half"], seg: ["段", "段", "part"],
   tPitch: ["模拟球场", "模擬球場", "Pitch grid"], tPlayers: ["球员站位", "球員站位", "Players"], tLines: ["阵型折线", "陣型折線", "Formation lines"], tTrail: ["所选球员轨迹", "所選球員軌跡", "Selected trail"], tAllTrail: ["全员轨迹", "全員軌跡", "All trails"], tNames: ["号码", "號碼", "Numbers"],
   formation: ["阵型", "陣型", "Formation"], depth: ["阵型纵深", "陣型縱深", "Team depth"], width: ["阵型宽度", "陣型寬度", "Team width"], backline: ["后防线高度", "後防線高度", "Back-line height"], total: ["全队跑动", "全隊跑動", "Team distance"],
-  strengths: ["优势", "優勢", "Strengths"], problems: ["问题", "問題", "Problems"], coaching: ["教练建议", "教練建議", "Coaching"], overview: ["战术概述", "戰術概述", "Overview"],
+  strengths: ["优势观察（待标签验证）", "優勢觀察（待標籤驗證）", "Potential strengths (verify with tags)"], problems: ["问题", "問題", "Problems"], coaching: ["教练建议", "教練建議", "Coaching"], overview: ["战术概述", "戰術概述", "Overview"],
   dist: ["跑动距离", "跑動距離", "Distance"], h1: ["上半场", "上半場", "1st half"], h2: ["下半场", "下半場", "2nd half"], avgspd: ["平均速度", "平均速度", "Avg speed"], avgdepth: ["平均纵深", "平均縱深", "Avg depth"],
   state: ["状态", "狀態", "Condition"], movement: ["跑位", "跑位", "Movement"], positioning: ["站位与动作", "站位與動作", "Positioning & actions"], keyMoments: ["片段观察", "片段觀察", "Clip observations"],
   issues: ["问题", "問題", "Issues"], advice: ["建议", "建議", "Advice"], playClip: ["▶ 播放片段分析", "▶ 播放片段分析", "▶ Play clip analysis"], zones: ["活动区域", "活動區域", "Activity zone"],
@@ -331,6 +336,7 @@ $("#modalClose").onclick = () => { $("#modal").hidden = true; clip.v.pause(); };
 $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") $("#modalClose").click(); });
 
 // ---------- 启动 ----------
+let evidence;
 async function load() {
   const f = LANG === "zh-Hans" ? "match/data.json" : `match/data.${LANG}.json`;
   let d = await fetch(f).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -339,6 +345,9 @@ async function load() {
   DATA = d; for (const p of DATA.players) delete p._byPart;
   renderStatic(); renderAll();
   if (!main.v.src) setPart(part);
+  evidence ||= createEvidencePanel($("#evidence"), DATA);
+  (await evidence).update(DATA, LANG);
+  await loadInference($("#inferences"), LANG);
 }
 const sel = $("#lang");
 sel.innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");

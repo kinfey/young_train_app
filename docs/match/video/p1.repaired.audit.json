@@ -1,0 +1,16 @@
+{
+  "source": "docs/match/video/p1.mp4",
+  "output": "docs/match/video/p1.repaired.mp4",
+  "sourceSha256": "b76b5c7af4f0fc6f003deff538189f0bddd60f2cd185edb2d0863a433e576f28",
+  "sourceUnchanged": true,
+  "displacementBytes": 133508,
+  "recoveredPackets": 7920,
+  "invalidPackets": 61,
+  "unavailableIntervals_s": [
+    [
+      316.8,
+      319.68
+    ]
+  ],
+  "method": "Copy structurally valid AVC samples from displaced positions, retain valid original samples, rebuild free/mdat headers, then re-encode. Missing intervals through the next IDR are black, not invented match frames."
+}

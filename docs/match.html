@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07110c">
+<link rel="icon" href="data:,">
 <title>PitchLab 青训 · 7 vs 7 比赛重温</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="match.css">
@@ -14,6 +15,8 @@
   <nav class="nav" id="nav">
     <a href="index.html" data-i="home">首页</a>
     <a href="#replay" class="on" data-i="nReplay">比赛回放</a>
+    <a href="#evidence" data-i="nEvidence">攻防数据</a>
+    <a href="#inferences" data-i="nInference">推断（粗略）</a>
     <a href="#teams" data-i="nTeams">两队分析</a>
     <a href="#distance" data-i="nDist">跑动距离</a>
     <a href="#players" data-i="nPlayers">球员</a>
@@ -47,7 +50,10 @@
   </div>
 </section>
 
-<section id="teams"><div id="teamCards" class="two"></div></section>
+<section id="evidence" class="card" aria-live="polite"></section>
+<section id="inferences" class="card" aria-live="polite"></section>
+
+<section id="teams"><p class="hint" data-i="qualitativeHint"></p><div id="teamCards" class="two"></div></section>
 
 <section id="matchup" class="card"><div class="card-h"><h2 data-i="hMatch"></h2></div><div id="matchBody"></div></section>
 
@@ -72,6 +78,6 @@
     <p class="hint" id="modalHint"></p>
   </div>
 </div>
-<script src="match.js"></script>
+<script type="module" src="match.js"></script>
 </body>
 </html>
